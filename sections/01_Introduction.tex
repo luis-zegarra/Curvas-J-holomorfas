@@ -1,0 +1,73 @@
+% !TEX root = ../main.tex
+\section{Introducción}
+
+Considere $(M,\omega)$ una variedad simplectica cerrada. Sabemos por Darboux que no posee invariantes locales. Por otro lado, en el caso compacto tenemos un invariante simple: el volumen simplectico. 
+
+En dimensión $2$ el volumen escencialmente clasifica a la clase de symplectomorfismo:
+
+\begin{lema}[Moser]\label{lema:moser-superficies}
+    Sea $\Sigma$ una superficie cerrada, conexa y orientada de género $g$, y sean $\omega_1, \omega_2$ dos formas simplécticas en $\Sigma$. Entonces existe un difeomorfismo $\varphi \colon \Sigma \to \Sigma$ que preserva la orientación con $\varphi^* \omega_2 = \omega_1$ si y solamente si
+    $$
+        \int_\Sigma \omega_1 = \int_\Sigma \omega_2 .
+    $$
+\end{lema}
+
+\begin{proof}
+    Usaremos la estategia de Moser. Si consideramos la forma 
+    $$
+        \omega_t=t\omega_2 + (1-t)\omega_1 ,
+    $$
+    notamos que satisface la condicion de Moser pues es simplectica en todo tiempo y 
+    $$
+        \frac{d\omega_t}{dt}=\omega_2 - \omega_1=d \sigma
+    $$
+    La ultima igualdad es exactamente la hipotesis de misma área; luego, la compacidad de la superficie nos permite concluir que existe dicho difeomorfismo. 
+\end{proof}
+
+Considere $(M,\omega)$ una variedad simpléctica cerrada, y considere el funcional dado por:
+\begin{align*}
+    \Area_\omega \colon \mathcal{S}(M) &\longrightarrow \R \\
+    S &\longmapsto \int_S \omega ,
+\end{align*}
+donde $\mathcal{S}(M)$ denota el conjunto de subvariedades cerradas orientadas de dimensión $2$ de $M$.
+
+La pregunta que nos interesa es entender la relacion entre este funcional y la estructura simpléctica de $(M,\omega)$. 
+
+El caso bidimensional nos muestra, trivialmente, que el funcional determina completamente la estructura simplectica modulo simplectomorfismo.
+
+Esto parece interesante: Si permitimos variedades con borde, es claro que tomando discos cuyo "radio" tiende a cero, podemos reconsturir toda la forma $\omega$; luego, el hecho de poder caracterizar la forma con variedades cerradas en principio parece lejos de ser cierto, pero en dimensión 2 lo es.
+
+Podemos hacer algunas observaciones simples:
+\begin{itemize}
+    \item Si una superficie $S$ tiene área $\lambda$, entonces $-S$, en el sentido de orientación, tiene área $-\lambda$. Por tanto, el funcional es simétrico y podriamos restingirnos a pensar solo en su lado positivo.
+    \item El cero es alcanzado. Por el teorema de Stokes, tenemos que si $\Sigma$ es el borde de $\mathcal{D}$, entonces
+    $$
+        \int_\Sigma \omega =\int_{\partial\mathcal{D}} \omega=\int_ \mathcal{D}d\omega=0
+    $$
+    Luego, basta tomar una bola.
+    \item El funcional se factoriza por homologia singular:
+    \[
+        \begin{tikzcd}
+            \mathcal{S}(M) \arrow[rr, "\Area_\omega"] \arrow[dr, "{[\,\cdot\,]}"'] & & \R \\
+            & H_2(M;\Z) \arrow[ur, "{\langle [\omega], \cdot \rangle}"'] &
+        \end{tikzcd}
+    \]
+    Luego, la imagen del area es un subgrupo finitamente generado de $\R$.
+    \item Dadas dos formas simplecticas en la misma clase 
+\end{itemize}
+
+Algunas preguntas que se me vienen a la cabeza:
+\begin{itemize}
+    \item Cual es el kernel del funcional? (En Homologia) Esto se traduciria en encontrar subvariedades no homologas a cero que integren cero.
+    \item Si un valor positivo es alcanzado, podemos encontrar una superficie / clase de homologia "preferida"? 
+    \item Este funcional determina la forma simplectica modulo simplectomorfismo? sino, que parte ve?
+\end{itemize}
+
+Note que el hecho de tomar $X$ compacta parece forzar la existencia de algo de area positiva. Intuitivamente, bastaria tomar el dual de Poincaré de la clase de la forma, que no es cero. Para pasar a subvariedades, el dual debe ser representable, en dimension $4$ este es el caso. Si la segunda homologia tiene torsion, entonces tambien temos ceros semitriviales del funcional. Asi, nuestras preguntas parecen acotarse a la parte libre de la 2-homologia representable.
+
+Con respecto al kernel, existen las subvariedades lagrangianas? Estas son subvariedades cuyo tangente es exactamente el kernel de la forma simplectica. La existencia de una variedad lagrangiana no homologa a cero sería por tanto un ejemplo de elemento del kernel. Y por otro lado, se me ocurre la pregunta: Toda subvariedad en el kernel es homologa o cobordante a una lagrangiana?
+
+Similarmente con la positividad. Una subvariedad se dice simplectica si su tangente es siempre un subespacio simplectico. Existen? Estas subvariedades darian ejemplos de subvariedades de area positiva. Y otra vez, la pregunta es si toda subvariedad de area positiva es cobordante/homologa a una subvariedad simplectica.
+
+
+
